@@ -89,8 +89,7 @@ const symbols = [
   Timer,
   HeartHandshake,
 ];
-const repo =
-  process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/MahdiMirshafiee";
+const repo = "https://github.com/MahdiMirshafiee/Humanly";
 export type Run = { step: number; a: number; b: number; done: boolean };
 type Saved = Record<string, Run>;
 const start = { step: 0, a: 0, b: 0, done: false };
