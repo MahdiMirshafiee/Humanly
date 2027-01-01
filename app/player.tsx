@@ -63,20 +63,20 @@ export function Player({
     if (decision) {
       const options =
         area.current?.querySelectorAll<HTMLButtonElement>(".option");
-      if (options)
+      if (options?.length)
         options[document.activeElement === options[0] ? 1 : 0].focus();
     } else if (step < 4) move(step + 1);
     else area.current?.querySelector<HTMLAnchorElement>("a")?.click();
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (!ready || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
       if (e.key === " " && document.activeElement?.matches("a,button")) return;
-      if (e.key === forward || e.key === " " || e.key === "ArrowDown") {
+      if (e.key === forward || e.key === " ") {
         e.preventDefault();
         advance();
       }
-      if (e.key === (fa ? "ArrowRight" : "ArrowLeft") || e.key === "ArrowUp") {
+      if (e.key === (fa ? "ArrowRight" : "ArrowLeft")) {
         e.preventDefault();
         if (step) move(step - 1);
       }

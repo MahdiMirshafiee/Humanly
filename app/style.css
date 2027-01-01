@@ -865,3 +865,14 @@ progress::-moz-progress-bar {
     }
   }
 }
+
+html[lang="fa"] .missing [lang="en"],
+html[lang="en"] .missing [lang="fa"] {
+  display: none;
+}
+.meta {
+  gap: 1rem;
+}
+.meta span:last-child {
+  white-space: nowrap;
+}
