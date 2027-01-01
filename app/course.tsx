@@ -95,7 +95,13 @@ type Saved = Record<string, Run>;
 const start = { step: 0, a: 0, b: 0, done: false };
 const key = "humanly.1";
 function read() {
-  const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+  let parsed;
+  try {
+    parsed = JSON.parse(localStorage.getItem(key) || "{}");
+  } catch (error) {
+    if (error instanceof SyntaxError) return {};
+    throw error;
+  }
   const saved: Saved = {};
   for (const id of Object.keys(parsed || {})) {
     if (!lessons.some((l) => l.id === id)) continue;
@@ -105,7 +111,8 @@ function read() {
       [0, 1, 2, 3, 4].includes(r.step) &&
       [0, 1].includes(r.a) &&
       [0, 1].includes(r.b) &&
-      typeof r.done === "boolean"
+      typeof r.done === "boolean" &&
+      (r.step !== 4 || r.done)
     )
       saved[id] = r;
   }
@@ -148,8 +155,10 @@ export function Course({
   const num = (n: number) => n.toLocaleString(locale);
   useEffect(() => {
     function restore() {
-      setDark(document.documentElement.dataset.theme === "dark");
       try {
+        const dark = localStorage.theme === "dark";
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        setDark(dark);
         setSaved(read());
         localStorage.language = locale;
         document.cookie =
@@ -159,10 +168,20 @@ export function Course({
       }
       setReady(true);
     }
+    function sync(event: StorageEvent) {
+      if (event.key === key || event.key === null) setSaved(read());
+      if (event.key === "theme" || event.key === null) {
+        const dark = event.newValue === "dark";
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        setDark(dark);
+      }
+    }
+    window.addEventListener("storage", sync);
     const f = requestAnimationFrame(restore);
     window.addEventListener("pageshow", restore);
     return () => {
       cancelAnimationFrame(f);
+      window.removeEventListener("storage", sync);
       window.removeEventListener("pageshow", restore);
     };
   }, [locale]);
@@ -197,6 +216,7 @@ export function Course({
   const last = Object.keys(saved)
     .reverse()
     .find((k) => saved[k].step < 4);
+  const finished = !last && count === lessons.length;
   const target =
     last || lessons.find((l) => !saved[l.id]?.done)?.id || lessons[0].id;
   const Arrow = fa ? ArrowLeft : ArrowRight,
@@ -222,10 +242,7 @@ export function Course({
             <Logo name={t.name} />
           </a>
           <nav className="flex items-center">
-            <a
-              aria-current={slug !== "sources" ? "page" : undefined}
-              href={home + "#map"}
-            >
+            <a aria-current={!slug ? "page" : undefined} href={home + "#map"}>
               <MapIcon />
               {t.map}
             </a>
@@ -312,7 +329,10 @@ export function Course({
                   : "Step into a tech team’s toughest moments. Make a call, see how it plays out, then try another way."}
               </p>
               <div className="flex items-center actions">
-                <a href={home + "/" + target} className="action">
+                <a
+                  href={finished ? "#map" : home + "/" + target}
+                  className="action"
+                >
                   {last || (count > 0 && count < lessons.length)
                     ? fa
                       ? "ادامهٔ یادگیری"
@@ -320,7 +340,7 @@ export function Course({
                     : count
                       ? fa
                         ? "مرور درس‌ها"
-                        : "Play again"
+                        : "Review lessons"
                       : fa
                         ? "شروع یادگیری"
                         : "Start learning"}
@@ -432,7 +452,8 @@ export function Course({
                       <Buddy group={i} />
                       <h3>{g}</h3>
                       <span>
-                        {num(list.length)} {fa ? "درس" : "lessons"}
+                        {num(list.length)}{" "}
+                        {fa ? "درس" : list.length === 1 ? "lesson" : "lessons"}
                       </span>
                     </div>
                     <div>
