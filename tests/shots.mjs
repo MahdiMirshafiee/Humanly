@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
+const host = process.env.TEST_URL || "http://localhost:3000";
 const browser = await chromium.launch({
   channel: process.env.CHROME || undefined,
 });
@@ -7,7 +8,7 @@ const p = await browser.newPage({ reducedMotion: "reduce" });
 await mkdir("docs", { recursive: true });
 for (const locale of ["fa", "en"]) {
   await p.setViewportSize({ width: 1440, height: 980 });
-  await p.goto("http://localhost:3000/" + locale);
+  await p.goto(host + "/" + locale);
   await p.evaluate(() => document.fonts.ready);
   await p.locator(".art").waitFor();
   await p.screenshot({ path: "docs/" + locale + ".png" });
@@ -20,7 +21,7 @@ for (const locale of ["fa", "en"]) {
 }
 for (const size of [192, 512]) {
   await p.setViewportSize({ width: size, height: size });
-  await p.goto("http://localhost:3000/mark.svg");
+  await p.goto(host + "/mark.svg");
   await p.screenshot({
     path: "public/icon-" + size + ".png",
     omitBackground: true,

@@ -1,3 +1,4 @@
+import { references } from "../content/references.ts";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { lessons, locales } from "../content/stories.ts";
@@ -12,6 +13,37 @@ function watch(p) {
 }
 try {
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
+  const ids = new Set(lessons.map((l) => l.id));
+  for (const r of references) {
+    assert.equal(new URL(r.url).protocol, "https:");
+    for (const id of r.skills) assert.ok(ids.has(id), id);
+  }
+  for (const id of ids)
+    assert.ok(
+      references.some((r) => r.skills.includes(id)),
+      id,
+    );
+  for (const id of [
+    "problem-solving",
+    "responsibility",
+    "communication",
+    "ownership",
+    "judgment",
+    "decision-making",
+    "validation",
+    "humility",
+    "proactivity",
+    "critical-thinking",
+    "adaptability",
+    "collaboration",
+    "teamwork",
+    "learning-agility",
+    "prioritization",
+    "feedback",
+    "coachability",
+    "emotional-validation",
+  ])
+    assert.ok(ids.has(id), id);
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -34,6 +66,17 @@ try {
       /Mahdi Mirshafiee|مهدی میرشفیعی/i,
     );
   }
+  for (const [term, id] of [
+    ["coachability", "coachability"],
+    ["بازخوردپذیری", "coachability"],
+    ["Learning Agility", "learning-agility"],
+    ["فیدبک", "feedback"],
+    ["تفکر انتقادی", "critical-thinking"],
+  ]) {
+    await p.locator("input").fill(term);
+    await p.locator('.row[href="/fa/' + id + '"]').waitFor();
+  }
+  await p.locator("input").clear();
   await p.locator(".filters button").nth(1).click();
   await p.locator("input").fill("zzz");
   await p.locator(".empty").waitFor();
@@ -79,15 +122,24 @@ try {
   await other.evaluate(() => localStorage.setItem("humanly.1", "bad-json"));
   await p.reload();
   await p.locator(".filters button").last().click();
-  assert.equal(await p.locator(".row").count(), 10);
+  assert.equal(
+    await p.locator(".row").count(),
+    lessons.filter((l) => l.group === 2).length,
+  );
   await p.locator(".filters button").nth(2).click();
-  assert.equal(await p.locator(".row").count(), 12);
+  assert.equal(
+    await p.locator(".row").count(),
+    lessons.filter((l) => l.group === 1).length,
+  );
   await p.locator("input").fill("never matches");
   await p.locator(".empty button").click();
   assert.equal(await p.locator(".row").count(), lessons.length);
   await p.locator("nav a").last().click();
   await p.locator(".sources").waitFor();
-  assert.equal(await p.locator('.sources a[href^="https"]').count(), 3);
+  assert.equal(
+    await p.locator('.sources a[href^="https"]').count(),
+    references.length,
+  );
   await p.locator(".lang").click();
   await p.locator(".sources").waitFor();
   assert.equal(new URL(p.url()).pathname, "/fa/sources");
@@ -102,6 +154,9 @@ try {
   await p.keyboard.press("ArrowLeft");
   await p.locator(".option").first().click();
   await p.locator(".footstep .action").click();
+  await p.locator('.panel a[href*="sources#"]').first().click();
+  await p.locator(".sources article:target").waitFor();
+  await p.goBack();
   await p.locator(".footstep a").click();
   await p.locator(".option").first().waitFor();
   assert.equal(new URL(p.url()).pathname, "/fa/" + lessons[1].id);
