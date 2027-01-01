@@ -876,3 +876,53 @@ html[lang="en"] .missing [lang="fa"] {
 .meta span:last-child {
   white-space: nowrap;
 }
+.term {
+  text-align: right;
+  display: inline-block;
+  max-width: 100%;
+  font:
+    650 0.82em/1.45 "Manrope Variable",
+    sans-serif;
+  color: var(--sub);
+  letter-spacing: normal;
+}
+.lesson h1 .term {
+  display: block;
+  font-size: 0.53em;
+  margin-top: 0.3em;
+}
+.row .term {
+  display: block;
+  margin-bottom: 4px;
+}
+.row .flex-1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row small {
+  flex-wrap: wrap;
+}
+.sources h2 {
+  margin: 2em 0 0.3em;
+}
+.sources article {
+  border-top: 1px solid var(--line);
+  padding: 1.3rem 0;
+  scroll-margin-top: 1rem;
+}
+.sources article:target {
+  border-top: 3px solid var(--accent);
+}
+.sources h3 a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  justify-content: space-between;
+  font-family: "Manrope Variable", sans-serif;
+}
+.sources a:hover {
+  text-decoration: underline;
+}
+.panel bdi {
+  overflow-wrap: anywhere;
+}

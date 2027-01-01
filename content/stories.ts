@@ -13,6 +13,7 @@ type Story = {
 };
 export type Lesson = {
   id: string;
+  aliases?: string[];
   level: 1 | 2 | 3;
   group: 0 | 1 | 2;
   en: Story;
@@ -24,6 +25,7 @@ export type Lesson = {
 export const lessons: Lesson[] = [
   {
     id: "critical-thinking",
+    aliases: ["تفکر انتقادی"],
     level: 1,
     group: 0,
     en: {
@@ -84,7 +86,8 @@ export const lessons: Lesson[] = [
         },
         {
           move: "اصل سفارش‌ها را بخواه",
-          result: "عامل هوش مصنوعی تلاش‌های مجدد را هم فروش حساب کرده.",
+          result:
+            "عامل هوش مصنوعی (AI Agent) هر تلاش مجدد برای پرداخت را یک فروش جدا حساب کرده.",
           choices: [
             [
               "رسیدهای پرداخت را بشمار",
@@ -162,7 +165,7 @@ export const lessons: Lesson[] = [
           ],
         },
         {
-          move: "کندترین نشست‌ها را ببین",
+          move: "کندترین نشست‌های کاربر (Session) را بررسی کن",
           result: "کندی از لحظهٔ ورود شروع می‌شود.",
           choices: [
             [
@@ -170,7 +173,7 @@ export const lessons: Lesson[] = [
               "توکن منقضی باعث تکرار درخواست می‌شود. سام خطا را بازسازی می‌کند.",
             ],
             [
-              "برای انتظار سقف بگذار",
+              "برای درخواست‌ها Timeout تعیین کن",
               "چرخ انتظار زودتر می‌رود، ولی کاربر هنوز باید دو بار وارد شود.",
             ],
           ],
@@ -256,11 +259,12 @@ export const lessons: Lesson[] = [
         },
       ],
       idea: "برای مهار خسارت و پیدا کردن علت، دو کار جدا تعریف کن.",
-      task: "برای یک باگ اخیر یک راه موقت کم‌خطر و یک آزمایش برای یافتن علت بنویس.",
+      task: "برای یکی از باگ‌های اخیر یک راه موقت کم‌خطر و یک آزمایش برای یافتن علت بنویس.",
     },
   },
   {
     id: "decision-making",
+    aliases: ["judgment and decision making"],
     level: 2,
     group: 0,
     en: {
@@ -303,7 +307,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "تصمیم‌گیری",
       person: "علی · مسئول انتشار",
-      hook: "یک ساعت تا انتشار مانده و علی روی یک مرورگر خطای جدی پیدا کرده.",
+      hook: "یک ساعت تا انتشار نسخه (Release) مانده و علی دیده برنامه در یکی از مرورگرها از کار می‌افتد (Crash).",
       branches: [
         {
           move: "برای بقیه منتشر کن",
@@ -337,6 +341,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "judgment",
+    aliases: ["judgement", "judgment and decision making"],
     level: 3,
     group: 0,
     en: {
@@ -379,7 +384,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "قضاوت حرفه‌ای",
       person: "لیلا · طراح",
-      hook: "مشتری دموی زنده می‌خواهد. لیلا فقط صفحه‌های واقعی مشتریان را دارد.",
+      hook: "مشتری دموی زنده (Live Demo) می‌خواهد. لیلا فقط صفحه‌های واقعی مشتریان را دارد.",
       branches: [
         {
           move: "با حساب خالی شروع کن",
@@ -396,7 +401,7 @@ export const lessons: Lesson[] = [
           ],
         },
         {
-          move: "از عکس صفحه استفاده کن",
+          move: "از اسکرین‌شات استفاده کن",
           result: "لیلا زیر راهنمای شناور یک نشانی می‌بیند.",
           choices: [
             [
@@ -462,7 +467,7 @@ export const lessons: Lesson[] = [
           result: "کاربر فکر می‌کند نمونه قرار است همان‌جا بماند.",
           choices: [
             [
-              "فضای تمرین جدا بساز",
+              "محیط تمرین جدا (Sandbox) بساز",
               "با خیال راحت امتحان می‌کند و پیش‌نویس خودش را می‌سازد.",
             ],
             [
@@ -538,7 +543,7 @@ export const lessons: Lesson[] = [
           result: "خریدار یک ستون قدیمی لازم دارد.",
           choices: [
             [
-              "امکان تطبیق ستون‌ها را بده",
+              "امکان تطبیق ستون‌ها (Column Mapping) را بده",
               "دو مشتری دیگر هم از همان ابزار استفاده می‌کنند.",
             ],
             [
@@ -610,7 +615,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "کنجکاوی",
       person: "کیان · مدیر عملیات",
-      hook: "کیان بابت داشبورد پول می‌دهد، ولی هر صبح از آن پرینت می‌گیرد.",
+      hook: "کیان بابت داشبورد (Dashboard) پول می‌دهد، ولی هر صبح از آن پرینت می‌گیرد.",
       branches: [
         {
           move: "شیفت صبح را تماشا کن",
@@ -621,7 +626,7 @@ export const lessons: Lesson[] = [
               "آمار زنده است، ولی نمی‌شود رویش نوشت.",
             ],
             [
-              "تعویض شیفت را هم ببین",
+              "تحویل شیفت را هم ببین",
               "معلوم می‌شود با همان یادداشت‌ها کارها را تقسیم می‌کنند.",
             ],
           ],
@@ -643,6 +648,90 @@ export const lessons: Lesson[] = [
       ],
       idea: "روش میان‌بُر کاربر را دنبال کن تا بفهمی چه کاری برایش انجام می‌دهد.",
       task: "از همکارت بخواه آخرین جدولی را که بیرون از برنامه ساخته نشانت بدهد.",
+    },
+  },
+  {
+    id: "validation",
+    aliases: ["ولیدیشن", "اعتبارسنجی"],
+    group: 0,
+    level: 2,
+    en: {
+      title: "Hypothesis validation",
+      person: "Noah · Product manager",
+      hook: "Signups dip after you add a phone field. Noah wants it gone before the campaign starts.",
+      branches: [
+        {
+          move: "Watch people fill out the form",
+          result:
+            "One tester hesitates at the phone field. Another never gets the verification text.",
+          choices: [
+            [
+              "Check delivery logs by carrier",
+              "One carrier drops the messages. The team fixes delivery and retests before removing the field.",
+            ],
+            [
+              "Rewrite the privacy note",
+              "The first tester finishes faster. The second is still waiting for a code.",
+            ],
+          ],
+        },
+        {
+          move: "Make the field optional for a test group",
+          result:
+            "More people register, but Noah needs customers who can place an order.",
+          choices: [
+            [
+              "Compare first orders per visitor",
+              "More registrations lead to the same number of orders. You move verification to checkout for the next test.",
+            ],
+            [
+              "Pick the version with more signups",
+              "The campaign hits its signup target. Support gets a queue of unverifiable orders.",
+            ],
+          ],
+        },
+      ],
+      idea: "Decide what would disprove your hunch and which result would change your decision.",
+      task: "Before your next experiment, write down one rival explanation and a metric that can tell them apart.",
+    },
+    fa: {
+      title: "اعتبارسنجی فرضیه",
+      person: "نوح · مدیر محصول",
+      hook: "از وقتی شمارهٔ موبایل می‌پرسید، ثبت‌نام کمتر شده. نوح می‌خواهد قبل از شروع کمپین این فیلد را بردارید.",
+      branches: [
+        {
+          move: "ثبت‌نام چند نفر را از نزدیک ببین",
+          result:
+            "یکی روی فیلد شماره مکث می‌کند. برای نفر بعدی اصلاً پیامک تأیید نمی‌آید.",
+          choices: [
+            [
+              "گزارش تحویل پیامک را به تفکیک اپراتور ببین",
+              "پیامک‌های یک اپراتور نمی‌رسند. تیم قبل از حذف فیلد، مشکل ارسال را رفع می‌کند و دوباره تست می‌گیرد.",
+            ],
+            [
+              "توضیح بده چرا شماره می‌خواهید",
+              "نفر اول زودتر ثبت‌نام می‌کند. دومی هنوز منتظر کد است.",
+            ],
+          ],
+        },
+        {
+          move: "برای یک گروه آزمایشی، شماره را اختیاری کن",
+          result:
+            "ثبت‌نام بالا می‌رود. نوح می‌پرسد «چند نفرشون تونستن خرید کنن؟»",
+          choices: [
+            [
+              "نسبت خریداران بار اول به کل بازدیدکننده‌ها را مقایسه کن",
+              "با وجود رشد ثبت‌نام، نسبت خرید ثابت مانده. در آزمایش بعدی تأیید شماره را به مرحلهٔ خرید می‌برید.",
+            ],
+            [
+              "نسخه‌ای را انتخاب کن که ثبت‌نام بیشتری دارد",
+              "کمپین به هدفش می‌رسد. پشتیبانی می‌ماند و سفارش‌هایی که نمی‌شود تأییدشان کرد.",
+            ],
+          ],
+        },
+      ],
+      idea: "قبل از آزمایش مشخص کن چه شواهدی حدست را رد می‌کند و چه نتیجه‌ای تصمیمت را عوض می‌کند.",
+      task: "برای یک فرضیه، توضیح رقیب و شاخصی بنویس که فرق این دو را نشان بدهد.",
     },
   },
   {
@@ -700,13 +789,13 @@ export const lessons: Lesson[] = [
               "تا بررسی تراکنش‌ها فروشگاه‌ها صبر می‌کنند. سفارش تکراری ندارید.",
             ],
             [
-              "زمان تقریبی رفع مشکل را بده",
+              "زمان تقریبی رفع مشکل (ETA) را بگو",
               "طبق برنامه فروش را شروع می‌کنند، ولی پرداخت هنوز قطع است.",
             ],
           ],
         },
         {
-          move: "از انتشار ناموفق بگو",
+          move: "از استقرار ناموفق نسخه (Deploy) بگو",
           result: "«همهٔ این پیام‌ها رو براشون بفرستم؟»",
           choices: [
             [
@@ -768,7 +857,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "گوش دادن فعال",
       person: "رضا · برنامه‌نویس تازه‌کار",
-      hook: "رضا در جلسه می‌گوید «خوبه»، ولی چند روز است درخواست ادغامش تکان نخورده.",
+      hook: "رضا در استنداپ (Standup) می‌گوید «خوبه»، ولی چند روز است کسی درخواست ادغام کدش (Pull Request) را تأیید نکرده.",
       branches: [
         {
           move: "خصوصی از معطلی بپرس",
@@ -776,7 +865,7 @@ export const lessons: Lesson[] = [
           choices: [
             [
               "برداشتت را با او چک کن",
-              "اصلاحت می‌کند. مسئله این است که حرف آخر را چه کسی می‌زند. یک نفر را مشخص می‌کنید.",
+              "می‌گوید «مشکل اینه که نمی‌دونم حرف آخر رو کی می‌زنه.» یک نفر را برای تأیید نهایی مشخص می‌کنید.",
             ],
             [
               "پیشنهاد بده تمامش کنی",
@@ -843,7 +932,7 @@ export const lessons: Lesson[] = [
     },
     fa: {
       title: "همدلی",
-      person: "آوا · مهندس کشیک",
+      person: "آوا · مهندس کشیک (On-call)",
       hook: "هشدارها تمام شب آوا را بیدار نگه داشته‌اند. درست قبل از دمو ساکت می‌شود.",
       branches: [
         {
@@ -878,6 +967,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "teamwork",
+    aliases: ["تیم ورک"],
     level: 1,
     group: 1,
     en: {
@@ -919,7 +1009,7 @@ export const lessons: Lesson[] = [
     },
     fa: {
       title: "کار تیمی",
-      person: "دانیال · مهندس تست",
+      person: "دانیال · مهندس تضمین کیفیت (QA)",
       hook: "دانیال یک ساعت برای تست وقت دارد و سه تیم منتظرند.",
       branches: [
         {
@@ -941,12 +1031,12 @@ export const lessons: Lesson[] = [
           result: "دو صفحهٔ فرعی تست نمی‌شوند.",
           choices: [
             [
-              "در گزارش انتشار ذکر کن",
+              "در یادداشت انتشار (Release Notes) بنویس",
               "پشتیبانی راه جایگزین آماده می‌کند. پرداخت سالم است.",
             ],
             [
               "تا تست کامل صبر کن",
-              "نوبت انتشار می‌گذرد، ولی باگ تنظیمات پیدا می‌شود.",
+              "فرصت انتشار از دست می‌رود، ولی باگ تنظیمات پیدا می‌شود.",
             ],
           ],
         },
@@ -957,6 +1047,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "collaboration",
+    aliases: ["همکاری تیمی"],
     level: 2,
     group: 1,
     en: {
@@ -1003,10 +1094,11 @@ export const lessons: Lesson[] = [
       branches: [
         {
           move: "نمونهٔ پاسخ بیاور",
-          result: "موبایل فهرست خالی را نتیجهٔ نهایی ذخیره می‌کند.",
+          result:
+            "اپ موبایل فهرست خالی را به‌عنوان نتیجهٔ نهایی در Cache نگه می‌دارد.",
           choices: [
             [
-              "تست مشترک بنویسید",
+              "برای قرارداد API تست مشترک بنویسید",
               "هر دو تیم فرق بارگذاری و خالی بودن را تشخیص می‌دهند.",
             ],
             [
@@ -1036,6 +1128,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "feedback",
+    aliases: ["فیدبک"],
     level: 2,
     group: 1,
     en: {
@@ -1075,7 +1168,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "بازخورد دادن و گرفتن",
       person: "نیکا · بازبین کد",
-      hook: "نیکا زیر کدت جلوی همه نوشته «اینجا هزارتوئه».",
+      hook: "نیکا موقع بازبینی کد (Code Review) جلوی همه نوشته «اینجا هزارتوئه».",
       branches: [
         {
           move: "بپرس کجا گم شد",
@@ -1106,7 +1199,7 @@ export const lessons: Lesson[] = [
           ],
         },
       ],
-      idea: "محتوای بازخورد را از لحنش جدا کن. برای هر دو مثال مشخص بده.",
+      idea: "محتوای بازخورد (Feedback) را از لحنش جدا کن. برای هر دو مثال مشخص بده.",
       task: "یک نظر مبهم را با مشاهده، اثر و درخواست بازنویسی کن.",
     },
   },
@@ -1151,7 +1244,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "مربیگری و منتورینگ",
       person: "آرمان · کارآموز",
-      hook: "آرمان قبل از اولین دمو می‌خواهد تست ناپایدارش را درست کنی.",
+      hook: "آرمان قبل از اولین دمو می‌خواهد تست ناپایدارش (Flaky Test) را درست کنی.",
       branches: [
         {
           move: "حدسش را بپرس",
@@ -1227,7 +1320,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "مدیریت تعارض",
       person: "سیما · راهبر فنی",
-      hook: "بحث روی کد به چهل پیام رسیده. سیما قبل از ناهار تأیید می‌خواهد.",
+      hook: "بحث روی PR به چهل پیام رسیده. سیما قبل از ناهار تأیید می‌خواهد.",
       branches: [
         {
           move: "جلسهٔ کوتاه بگذار",
@@ -1300,7 +1393,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "مذاکره",
       person: "پارسا · خریدار",
-      hook: "پارسا کل مهاجرت را تا جمعه با نصف قیمت می‌خواهد.",
+      hook: "پارسا انتقال کامل داده‌ها (Migration) را تا جمعه با نصف قیمت می‌خواهد.",
       branches: [
         {
           move: "بپرس جمعه چه خبر است",
@@ -1393,7 +1486,7 @@ export const lessons: Lesson[] = [
           ],
         },
         {
-          move: "به ساعت رفع اشکال برو",
+          move: "به جلسهٔ رفع اشکال (Office Hours) برو",
           result: "صف پر است.",
           choices: [
             [
@@ -1480,7 +1573,7 @@ export const lessons: Lesson[] = [
               "تا برنامه بالا بیاید، بحث راه افتاده.",
             ],
             [
-              "گزارش راه‌اندازی را بخوان",
+              "لاگ راه‌اندازی (Log) را بخوان",
               "برنامه درست وقتی برمی‌گردد که امیر میکروفن را می‌گیرد.",
             ],
           ],
@@ -1534,14 +1627,14 @@ export const lessons: Lesson[] = [
     fa: {
       title: "رهبری و اثرگذاری",
       person: "رؤیا · مهندس ارشد",
-      hook: "رؤیا انتشار کم‌خطرتر می‌خواهد. کسی برای اولین انتشار تدریجی داوطلب نیست.",
+      hook: "رؤیا انتشار کم‌خطرتر می‌خواهد. کسی برای اولین انتشار تدریجی (Canary Release) داوطلب نیست.",
       branches: [
         {
           move: "سرویس خودت را پیشنهاد بده",
           result: "«اگه خراب شد چی؟»",
           choices: [
             [
-              "برگشت نسخه را جلوی همه تمرین کن",
+              "بازگشت به نسخهٔ قبل (Rollback) را جلوی همه تمرین کن",
               "با دیدن بازگشت موفق، یک تیم دیگر داوطلب می‌شود.",
             ],
             [
@@ -1570,7 +1663,170 @@ export const lessons: Lesson[] = [
     },
   },
   {
+    id: "humility",
+    aliases: ["تواضع"],
+    group: 1,
+    level: 2,
+    en: {
+      title: "Intellectual humility",
+      person: "Lina · Junior engineer",
+      hook: "You just told the team that duplicate charges are impossible. Lina posts two receipts.",
+      branches: [
+        {
+          move: "Ask Lina to walk you through the receipts",
+          result: "Both share an order ID. The timestamps are a second apart.",
+          choices: [
+            [
+              "Reproduce the retry together",
+              "A timeout bypasses your check. Lina adds the regression test and you correct your claim in the thread.",
+            ],
+            [
+              "Check only the daily totals",
+              "The totals balance after an automatic refund. The second charge still tied up a customer’s cash.",
+            ],
+          ],
+        },
+        {
+          move: "Retract the claim and pause rollout",
+          result: "Lina asks whether you have ruled out two separate orders.",
+          choices: [
+            [
+              "Ask what would distinguish the cases",
+              "She finds a shared payment key. You isolate the affected flow and restart the rest.",
+            ],
+            [
+              "Wait for a full audit",
+              "You avoid further charges but block unaffected stores for the afternoon.",
+            ],
+          ],
+        },
+      ],
+      idea: "Say which part of your claim is now uncertain. Give the person who spotted it room to test it with you.",
+      task: "Revisit one confident comment. Add the evidence that would make you change your mind.",
+    },
+    fa: {
+      title: "فروتنی فکری",
+      person: "لینا · برنامه‌نویس تازه‌کار",
+      hook: "همین الان به تیم گفتی «محاله دوبار پول کم بشه». لینا دو رسید می‌فرستد.",
+      branches: [
+        {
+          move: "از لینا بخواه رسیدها را توضیح بدهد",
+          result: "شناسهٔ سفارش یکی است. زمان دو پرداخت فقط یک ثانیه فرق دارد.",
+          choices: [
+            [
+              "با هم درخواست مجدد را بازسازی کنید",
+              "وقتی مهلت پاسخ تمام می‌شود (Timeout)، بررسی تو جا می‌افتد. لینا برایش تست می‌نویسد و تو حرفت را همان‌جا اصلاح می‌کنی.",
+            ],
+            [
+              "جمع تراکنش‌های روز را چک کن",
+              "بعد از بازپرداخت خودکار، حساب‌ها ترازند. پول مشتری مدتی دو بار کم شده بود.",
+            ],
+          ],
+        },
+        {
+          move: "حرفت را پس بگیر و انتشار را نگه دار",
+          result: "لینا می‌پرسد «مطمئنیم دو تا سفارش جدا نبوده؟»",
+          choices: [
+            [
+              "بپرس چطور می‌شود فرقشان را فهمید",
+              "لینا کلید مشترک پرداخت را پیدا می‌کند. فقط همان مسیر را می‌بندید و بقیهٔ سرویس راه می‌افتد.",
+            ],
+            [
+              "تا بررسی کامل صبر کن",
+              "پرداخت تکراری دیگری ندارید، ولی فروشگاه‌های سالم هم تمام بعدازظهر معطل می‌شوند.",
+            ],
+          ],
+        },
+      ],
+      idea: "دقیق بگو به کدام بخش حرفت شک کرده‌ای. به کسی که ایراد را دیده فرصت بده همراهت آن را بررسی کند.",
+      task: "به یکی از نظرهایی که با قطعیت نوشته‌ای برگرد. اضافه کن چه شواهدی نظرت را عوض می‌کند.",
+    },
+  },
+  {
+    id: "emotional-validation",
+    aliases: ["اعتباربخشی هیجانی", "تأیید احساسات"],
+    group: 1,
+    level: 1,
+    en: {
+      title: "Emotional validation",
+      person: "Kimi · Designer",
+      hook: "“They cut my demo again. Engineering clearly wants me out.” Kimi is still on the call.",
+      branches: [
+        {
+          move: "“You worked all week and lost your slot. Is that what hurts?”",
+          result: "“It’s that nobody told me. I found out on the call.”",
+          choices: [
+            [
+              "Ask whether she wants company or a plan",
+              "Kimi asks you to stay while she writes a request for advance notice. She leaves the motive out.",
+            ],
+            [
+              "Find another slot right away",
+              "She gets time tomorrow but asks who will tell her if the agenda changes again.",
+            ],
+          ],
+        },
+        {
+          move: "Ask to look at the agenda history",
+          result:
+            "The meeting ran over. Kimi closes her laptop. “I know. It still stings.”",
+          choices: [
+            [
+              "Acknowledge the surprise and listen",
+              "She tells you this happened twice before. Together you ask the host for a notification rule.",
+            ],
+            [
+              "Share the overtime notes with her",
+              "The timing makes sense now. She takes the next concern to someone else.",
+            ],
+          ],
+        },
+      ],
+      idea: "You can take a feeling seriously while leaving someone else’s motives open. Let the speaker correct your reading.",
+      task: "In one conversation, name the impact you heard and ask if you got it right before offering a fix.",
+    },
+    fa: {
+      title: "به‌رسمیت شناختن احساسات",
+      person: "کیمیا · طراح",
+      hook: "کیمیا بعد از جلسه هنوز آنلاین است. «باز دموی منو حذف کردن. تیم فنی نمی‌خواد من باشم.»",
+      branches: [
+        {
+          move: "«یه هفته وقت گذاشتی و نوبتت پرید. این ناراحتت کرد؟»",
+          result: "«بیشتر اینکه کسی خبر نداد. توی جلسه فهمیدم.»",
+          choices: [
+            [
+              "«می‌خوای فقط گوش بدم یا با هم راهی پیدا کنیم؟»",
+              "کیمیا می‌خواهد کنارش بمانی تا درخواست اطلاع‌رسانی بنویسد. دربارهٔ نیت دیگران حدسی نمی‌زند.",
+            ],
+            [
+              "فوری یک نوبت دیگر پیدا کن",
+              "فردا وقت دارد، ولی هنوز می‌پرسد «اگه دوباره برنامه عوض شه کی بهم می‌گه؟»",
+            ],
+          ],
+        },
+        {
+          move: "پیشنهاد بده برنامهٔ جلسه را با هم ببینید",
+          result:
+            "جلسه طول کشیده بود. کیمیا لپ‌تاپ را می‌بندد. «می‌دونم، بازم بهم برخورد.»",
+          choices: [
+            [
+              "از غافلگیر شدنش بگو و گوش بده",
+              "می‌گوید دو بار دیگر هم همین اتفاق افتاده. از برگزارکننده می‌خواهید تغییر برنامه را زودتر خبر بدهد.",
+            ],
+            [
+              "زمان‌بندی بخش‌ها را برایش بفرست",
+              "دلیل کمبود وقت روشن می‌شود. دفعهٔ بعد کیمیا نگرانی‌اش را با کس دیگری در میان می‌گذارد.",
+            ],
+          ],
+        },
+      ],
+      idea: "می‌توانی ناراحتی کسی را جدی بگیری و همچنان دربارهٔ نیت دیگران مطمئن نباشی. بگذار برداشتت را اصلاح کند.",
+      task: "قبل از پیشنهاد راه‌حل، به زبان خودت بگو چه چیزی طرف مقابل را ناراحت کرده و بپرس درست فهمیدی یا نه.",
+    },
+  },
+  {
     id: "ownership",
+    aliases: ["اونرشیپ"],
     level: 1,
     group: 2,
     en: {
@@ -1613,7 +1869,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "مالکیت کار",
       person: "آریا · کارشناس پشتیبانی",
-      hook: "بازپرداخت مشتری بین مالی و پرداخت گیر کرده. هر دو تیم تیکت را بسته‌اند.",
+      hook: "بازپرداخت مشتری (Refund) بین تیم مالی و تیم پرداخت گیر کرده. هر دو تیم تیکت را بسته‌اند.",
       branches: [
         {
           move: "خبر دادن به مشتری را قبول کن",
@@ -1627,7 +1883,7 @@ export const lessons: Lesson[] = [
           ],
         },
         {
-          move: "مسیر تحویل را بررسی کن",
+          move: "مسیر تحویل کار (Handoff) را بررسی کن",
           result: "مالی شناسهٔ اشتباه فرستاده.",
           choices: [
             [
@@ -1689,7 +1945,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "پاسخ‌گویی",
       person: "لاله · مدیر مهندسی",
-      hook: "انتقال داده از برآوردت جا افتاده. لاله برای جمعه قول داده.",
+      hook: "زمان انتقال داده‌ها (Migration) را در برآوردت حساب نکردی. لاله برای جمعه قول داده.",
       branches: [
         {
           move: "همین حالا برآورد را اصلاح کن",
@@ -1775,7 +2031,7 @@ export const lessons: Lesson[] = [
           result: "تا حالا تمدید نکرده.",
           choices: [
             [
-              "در محیط آزمایشی تمرین کنید",
+              "در محیط آزمایشی (Staging) تمرین کنید",
               "تا مدیران آنلاین‌اند نقص دسترسی پیدا می‌شود.",
             ],
             [
@@ -1844,7 +2100,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "سازگاری با تغییر",
       person: "دینا · مدیر محصول",
-      hook: "وسط اسپرینت، دینا خروجی فایل را جای جست‌وجوی تقریباً آماده می‌گذارد.",
+      hook: "وسط اسپرینت (Sprint)، دینا می‌خواهد جست‌وجوی تقریباً آماده را کنار بگذاری و روی خروجی فایل کار کنی.",
       branches: [
         {
           move: "دلیل تغییر را بپرس",
@@ -1862,15 +2118,15 @@ export const lessons: Lesson[] = [
         },
         {
           move: "جست‌وجو را موقتاً کنار بگذار",
-          result: "تیم دیگر به سرویسش وابسته است.",
+          result: "تیم دیگری منتظر Endpoint جست‌وجو است.",
           choices: [
             [
-              "نسخهٔ شبیه‌سازی‌شده را نگه دار",
+              "نسخهٔ شبیه‌سازی‌شدهٔ API را نگه دار",
               "آن‌ها کارشان را ادامه می‌دهند و تو سراغ فایل می‌روی.",
             ],
             [
               "کل کار را منتقل کن",
-              "تابلوی تو مرتب است، اسپرینت آن‌ها متوقف می‌شود.",
+              "برد تو مرتب می‌شود، ولی کار تیم دیگر می‌خوابد.",
             ],
           ],
         },
@@ -1920,7 +2176,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "تاب‌آوری",
       person: "امید · مسئول رخداد",
-      hook: "بعد از دومین بازگشت نسخه، امید می‌پرسد امشب باز هم می‌توانی منتشر کنی؟",
+      hook: "بعد از دومین Rollback، امید می‌پرسد «امشب می‌تونی یه بار دیگه نسخه رو منتشر کنی؟»",
       branches: [
         {
           move: "بخواه شیفت را تحویل بدهی",
@@ -1935,7 +2191,8 @@ export const lessons: Lesson[] = [
         },
         {
           move: "یک بار دیگر امتحان کن",
-          result: "نزدیک است محیط اصلی را به جای آزمایشی انتخاب کنی.",
+          result:
+            "نزدیک است به‌جای Staging، محیط اصلی (Production) را انتخاب کنی.",
           choices: [
             ["مکث کن و کمک بگیر", "نفر دوم تنظیم اشتباه را می‌بیند."],
             [
@@ -1990,7 +2247,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "انعطاف و چابکی",
       person: "مونا · راهبر موبایل",
-      hook: "فروشگاه نسخه را چند ساعت قبل از جشنواره رد کرده. مونا راه ورود مهمان‌ها را می‌خواهد.",
+      hook: "چند ساعت قبل از جشنواره، App Store نسخهٔ جدید را رد کرده. مونا راه ورود مهمان‌ها را می‌خواهد.",
       branches: [
         {
           move: "بلیت تحت وب بساز",
@@ -2063,14 +2320,14 @@ export const lessons: Lesson[] = [
     fa: {
       title: "یادگیری مداوم",
       person: "فرید · نگهدارندهٔ پروژه",
-      hook: "عامل هوش مصنوعی پردازشگر جریان داده نوشته. فرید از فردا نگهداری‌اش را به تو می‌سپارد.",
+      hook: "یک AI Agent برای خواندن جریان داده کد نوشته. فرید از فردا نگهداری‌اش را به تو می‌سپارد.",
       branches: [
         {
           move: "ورودی کوچکی را دنبال کن",
           result: "یک حرف بین دو قطعه شکسته می‌شود.",
           choices: [
             [
-              "تست شکست بنویس",
+              "تستی بنویس که خطا را بازسازی کند",
               "حالا می‌توانی رمزگشایی را توضیح بدهی و جلوی تکرار خطا را بگیری.",
             ],
             [
@@ -2139,7 +2396,7 @@ export const lessons: Lesson[] = [
     fa: {
       title: "انگیزه و خودآگاهی",
       person: "زارا · سرپرست تیم",
-      hook: "برای نمونه‌سازی همیشه داوطلبی و از نگهداری فراری. زارا پروژهٔ تازه‌ای پیشنهاد می‌دهد.",
+      hook: "برای نمونه‌سازی (Prototyping) همیشه داوطلبی و از نگهداری فراری. زارا پروژهٔ تازه‌ای پیشنهاد می‌دهد.",
       branches: [
         {
           move: "از این الگو بگو",
@@ -2173,6 +2430,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: "prioritization",
+    aliases: ["prioritisation"],
     level: 1,
     group: 2,
     en: {
@@ -2215,11 +2473,11 @@ export const lessons: Lesson[] = [
     fa: {
       title: "مدیریت زمان و اولویت‌بندی",
       person: "نوید · برنامه‌نویس",
-      hook: "نوید بازبینی کد می‌خواهد. فقط یک ساعت آرام برای تکمیل پیشنهادت مانده.",
+      hook: "نوید برای بازبینی کد (Code Review) منتظر توست. فقط یک ساعت وقت داری تا بدون وقفه پیشنهادت را تمام کنی.",
       branches: [
         {
           move: "بپرس چه کاری گیر کرده",
-          result: "فقط تغییر ساختار داده مانع تیم است.",
+          result: "فقط تغییر ساختار دیتابیس (Schema) کار تیم را متوقف کرده.",
           choices: [
             [
               "همان بخش را الان ببین",
@@ -2246,7 +2504,7 @@ export const lessons: Lesson[] = [
           ],
         },
       ],
-      idea: "قبل از خرج کردن زمان تمرکز، هزینهٔ انتظار بقیه را بسنج.",
+      idea: "قبل از اینکه یک ساعت تمرکزت را به کاری اختصاص بدهی، ببین معطلی بقیه چقدر هزینه دارد.",
       task: "کنار کارهای فردا بنویس چه کسی منتظر هر کدام است.",
     },
   },
@@ -2302,7 +2560,7 @@ export const lessons: Lesson[] = [
           choices: [
             [
               "بپرس دقیقاً کجا خطا دیده",
-              "ویدئو می‌فرستد. تست یک زبان جا افتاده.",
+              "ویدئو می‌فرستد. تست یکی از تنظیمات زبانی (Locale) جا افتاده.",
             ],
             [
               "تعداد تست‌ها را بفرست",
@@ -2324,6 +2582,251 @@ export const lessons: Lesson[] = [
       ],
       idea: "ببین می‌خواهی از چه چیزی دفاع کنی، بعد زمان پرداختن به آن را انتخاب کن.",
       task: "قبل از جواب تند، احساست و خواستهٔ عملی طرف را جدا بنویس.",
+    },
+  },
+  {
+    id: "responsibility",
+    aliases: ["مسئولیت پذیری", "مسوولیت پذیری"],
+    group: 2,
+    level: 1,
+    en: {
+      title: "Responsibility",
+      person: "Eva · Release coordinator",
+      hook: "You agreed to test the restore before noon. At eleven, Eva asks you to join a customer call.",
+      branches: [
+        {
+          move: "Tell Eva what the call would displace",
+          result: "She needs you for the opening question only.",
+          choices: [
+            [
+              "Agree on a ten-minute handoff",
+              "Eva takes over on cue. At noon she has the restore log and the customer has an answer.",
+            ],
+            [
+              "Keep the test running during the call",
+              "The command finishes. You miss the empty table until Eva asks for a row count.",
+            ],
+          ],
+        },
+        {
+          move: "Ask a teammate to run the test",
+          result: "Jo says, “I can start it. What counts as done?”",
+          choices: [
+            [
+              "Agree on checks and who signs off",
+              "Jo verifies the rows. You inspect the log and send Eva the result just before noon.",
+            ],
+            [
+              "Forward last week’s script",
+              "The script passes against last week’s backup. Today’s restore is still untested.",
+            ],
+          ],
+        },
+      ],
+      idea: "A commitment needs a result, a deadline and a way to verify it. Renegotiate those terms before adding another promise.",
+      task: "For one task you accepted, send the recipient a deadline and the evidence you will deliver.",
+    },
+    fa: {
+      title: "مسئولیت‌پذیری",
+      person: "اوا · هماهنگ‌کنندهٔ انتشار",
+      hook: "قول داده‌ای تا ظهر بازیابی نسخهٔ پشتیبان (Backup) را تست کنی. ساعت یازده اوا می‌خواهد در تماس با مشتری باشی.",
+      branches: [
+        {
+          move: "بگو با رفتن به جلسه کدام تعهد عقب می‌افتد",
+          result: "اوا می‌گوید فقط برای سؤال اول به تو نیاز دارد.",
+          choices: [
+            [
+              "قرار بگذار بعد از ده دقیقه ادامهٔ جلسه با اوا باشد",
+              "اوا سر وقت جلسه را تحویل می‌گیرد. تا ظهر هم مشتری جواب دارد، هم اوا گزارش تست را.",
+            ],
+            [
+              "هم‌زمان با تماس، تست را اجرا کن",
+              "دستور تمام می‌شود. تا اوا تعداد ردیف‌ها را نمی‌پرسد، نمی‌بینی یک جدول خالی مانده.",
+            ],
+          ],
+        },
+        {
+          move: "از همکارت بخواه تست را اجرا کند",
+          result: "جو می‌گوید «شروعش می‌کنم. از کجا بفهمم کار تمومه؟»",
+          choices: [
+            [
+              "معیار قبولی و مسئول تأیید را روشن کن",
+              "جو ردیف‌ها را می‌شمارد. تو گزارش را بررسی می‌کنی و تا ظهر نتیجه به اوا می‌رسد.",
+            ],
+            [
+              "اسکریپت هفتهٔ قبل را بفرست",
+              "اسکریپت روی بکاپ هفتهٔ قبل موفق است. هنوز کسی بازیابی امروز را تست نکرده.",
+            ],
+          ],
+        },
+      ],
+      idea: "وقتی کاری را قبول می‌کنی، نتیجه، موعد تحویل و روش بررسی‌اش را مشخص کن. قبل از قول بعدی، اگر لازم است دربارهٔ قبلی دوباره توافق کن.",
+      task: "برای یکی از کارهایی که قبول کرده‌ای، زمان تحویل و چیزی را که انجامش را نشان می‌دهد به طرف مقابل بگو.",
+    },
+  },
+  {
+    id: "learning-agility",
+    aliases: ["یادگیری چابک"],
+    group: 2,
+    level: 2,
+    en: {
+      title: "Learning agility",
+      person: "Ben · Mobile lead",
+      hook: "Ben needs offline drafts by Friday. Your last sync project was on the web, where tabs stayed open.",
+      branches: [
+        {
+          move: "Try the web approach on a phone",
+          result:
+            "The app saves every minute. Ben kills it after ten seconds. His last sentence vanishes.",
+          choices: [
+            [
+              "Test saving on each edit with a slow device",
+              "The sentence survives. You measure the lag and batch only the network writes.",
+            ],
+            [
+              "Shorten the timer to five seconds",
+              "Most drafts survive. Ben loses the last edit again when he swipes the app away.",
+            ],
+          ],
+        },
+        {
+          move: "Ask what broke in the last mobile release",
+          result: "Ben shows you two phones overwriting the same note.",
+          choices: [
+            [
+              "Adapt your web version check and replay the conflict",
+              "Both copies survive. Ben can show users which version needs a decision.",
+            ],
+            [
+              "Reuse the web rule that the newest timestamp wins",
+              "One phone has the wrong time. An older draft replaces a new one.",
+            ],
+          ],
+        },
+      ],
+      idea: "Carry the lesson into the new setting, then test the assumption most likely to have changed.",
+      task: "Take one familiar solution into a new context. Write down what you expect to transfer and run a small test.",
+    },
+    fa: {
+      title: "چابکی یادگیری",
+      person: "بنیامین · راهبر تیم موبایل",
+      hook: "بنیامین تا جمعه ذخیرهٔ آفلاین پیش‌نویس‌ها را می‌خواهد. تجربهٔ قبلی‌ات روی وب بوده، جایی که تب‌ها باز می‌ماندند.",
+      branches: [
+        {
+          move: "روش وب را روی گوشی امتحان کن",
+          result:
+            "برنامه هر دقیقه یک بار متن را ذخیره می‌کند. بنیامین بعد از ده ثانیه برنامه را می‌بندد و جملهٔ آخر می‌پرد.",
+          choices: [
+            [
+              "ذخیره بعد از هر تغییر را روی گوشی کند بسنج",
+              "جمله می‌ماند. تأخیر را می‌سنجی و فقط ارسال به سرور را دسته‌ای می‌کنی.",
+            ],
+            [
+              "فاصلهٔ ذخیره را به پنج ثانیه برسان",
+              "بیشتر متن می‌ماند، ولی با بستن ناگهانی برنامه آخرین تغییر باز هم می‌پرد.",
+            ],
+          ],
+        },
+        {
+          move: "بپرس در نسخهٔ قبلی موبایل چه مشکلی داشتند",
+          result:
+            "بنیامین نشان می‌دهد چطور دو گوشی روی یک یادداشت می‌نویسند و تغییر هم را پاک می‌کنند.",
+          choices: [
+            [
+              "بررسی نسخه در وب را برای موبایل تغییر بده و تداخل را بازسازی کن",
+              "هر دو نسخه می‌مانند. حالا کاربر می‌تواند بین آن‌ها انتخاب کند.",
+            ],
+            [
+              "مثل وب، نسخه‌ای را نگه دار که زمان ثبتش جدیدتر است",
+              "ساعت یکی از گوشی‌ها اشتباه است. متن قدیمی جای متن تازه را می‌گیرد.",
+            ],
+          ],
+        },
+      ],
+      idea: "از تجربهٔ قبلی استفاده کن و اول همان فرضی را بیازما که احتمال دارد در محیط تازه دیگر درست نباشد.",
+      task: "یک راه‌حل آشنا را در موقعیت تازه‌ای امتحان کن. قبلش بنویس انتظار داری کدام بخش هنوز جواب بدهد.",
+    },
+  },
+  {
+    id: "coachability",
+    aliases: ["کوچ‌پذیری", "کوچ پذیری", "بازخوردپذیری"],
+    group: 2,
+    level: 1,
+    en: {
+      title: "Coachability",
+      person: "Rana · Engineering lead",
+      hook: "“I can’t find the decision in your updates.” Rana has five minutes before your next project review.",
+      branches: [
+        {
+          move: "Ask her to point to the first confusing line",
+          result: "“I read three paragraphs before I knew you needed a yes.”",
+          choices: [
+            [
+              "Rewrite the opening and ask her to read it back",
+              "Rana spots the deadline but misses the cost. One more edit gets both into the first line.",
+            ],
+            [
+              "Move the entire summary to the top",
+              "Rana reads it faster. She still has to ask what to approve.",
+            ],
+          ],
+        },
+        {
+          move: "Ask for an update she thought worked",
+          result:
+            "Rana sends an incident note that opens with the customer impact.",
+          choices: [
+            [
+              "Adapt the example and check the next response",
+              "You open with the cost of waiting and ask for a decision. The sponsor replies with approval.",
+            ],
+            [
+              "Copy the incident template as written",
+              "The sponsor thinks there is an outage. Half the meeting goes to clearing that up.",
+            ],
+          ],
+        },
+      ],
+      idea: "Turn advice into a small behavior change. Check with someone who can see whether it worked.",
+      task: "Ask for one example of something to improve, try a change, then show the same person the result.",
+    },
+    fa: {
+      title: "پذیرش و به‌کارگیری بازخورد",
+      person: "رعنا · مدیر مهندسی",
+      hook: "رعنا می‌گوید «از گزارش‌هات نمی‌فهمم چه تصمیمی باید بگیرم». تا جلسهٔ بعدی فقط پنج دقیقه وقت دارد.",
+      branches: [
+        {
+          move: "بخواه اولین جمله‌ای را که گیجش کرده نشان بدهد",
+          result: "«سه بند خوندم تا فهمیدم تأیید منو می‌خوای.»",
+          choices: [
+            [
+              "جملهٔ اول را عوض کن و بپرس چه برداشتی دارد",
+              "رعنا مهلت را می‌بیند، ولی هزینه را نه. با یک ویرایش دیگر هر دو در خط اول جا می‌گیرند.",
+            ],
+            [
+              "کل خلاصه را به اول گزارش منتقل کن",
+              "رعنا زودتر می‌خواند، ولی هنوز می‌پرسد چه چیزی را باید تأیید کند.",
+            ],
+          ],
+        },
+        {
+          move: "یک نمونه گزارش خوب از او بخواه",
+          result:
+            "رعنا گزارشی از یک اختلال می‌فرستد که با اثر آن روی مشتری شروع می‌شود.",
+          choices: [
+            [
+              "ایدهٔ نمونه را برای این گزارش به کار ببر و جواب را بررسی کن",
+              "اول هزینهٔ معطلی را می‌نویسی و بعد تصمیم مشخصی می‌خواهی. مدیر پروژه تأیید می‌کند.",
+            ],
+            [
+              "قالب گزارش اختلال را عیناً کپی کن",
+              "مدیر پروژه فکر می‌کند سرویس قطع شده. نصف جلسه صرف رفع سوءتفاهم می‌شود.",
+            ],
+          ],
+        },
+      ],
+      idea: "بازخورد (Feedback) را به یک تغییر کوچک در رفتارت تبدیل کن. از کسی که نتیجه را می‌بیند بپرس چه فرقی کرده.",
+      task: "یک مثال مشخص برای بهتر شدن کارت بخواه، تغییری را امتحان کن و نتیجه را به همان نفر نشان بده.",
     },
   },
 ];

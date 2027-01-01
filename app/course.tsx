@@ -4,6 +4,12 @@ import { Player } from "./player";
 import { Buddy } from "./buddy";
 import Image from "next/image";
 import {
+  FlaskConical,
+  HandHeart,
+  HeartPulse,
+  ListChecks,
+  BrainCircuit,
+  MessageSquarePlus,
   Map as MapIcon,
   BookOpen,
   Moon,
@@ -57,6 +63,7 @@ import { lessons, type Locale } from "../content/stories";
 import { Sources } from "./sources";
 import { Logo } from "./logo";
 
+import { SkillTitle } from "./skill-title";
 const symbols = [
   ScanEye,
   ChartNoAxesColumn,
@@ -66,6 +73,7 @@ const symbols = [
   Lightbulb,
   Telescope,
   SearchCheck,
+  FlaskConical,
   MessagesSquare,
   Ear,
   Heart,
@@ -78,6 +86,8 @@ const symbols = [
   Link2,
   Mic,
   Vote,
+  HandHeart,
+  HeartPulse,
   Flag,
   ClipboardCheck,
   Zap,
@@ -88,6 +98,9 @@ const symbols = [
   Compass,
   Timer,
   HeartHandshake,
+  ListChecks,
+  BrainCircuit,
+  MessageSquarePlus,
 ];
 const repo = "https://github.com/MahdiMirshafiee/Humanly";
 export type Run = { step: number; a: number; b: number; done: boolean };
@@ -226,13 +239,17 @@ export function Course({
       .toLowerCase()
       .replaceAll("ي", "ی")
       .replaceAll("ك", "ک")
-      .replace(/[\s‌\u064b-\u065f]/g, "");
+      .replace(/[-()\s‌\u064b-\u065f]/g, "");
   const found = lessons.filter(
     (l) =>
       (filter === -1 || l.group === filter) &&
-      [l.fa.title, l.en.title, l[locale].hook, t.groups[l.group]].some((s) =>
-        normalize(s).includes(normalize(query)),
-      ),
+      [
+        l.fa.title,
+        l.en.title,
+        l[locale].hook,
+        t.groups[l.group],
+        ...(l.aliases || []),
+      ].some((s) => normalize(s).includes(normalize(query))),
   );
   return (
     <MotionConfig reducedMotion="user">
@@ -470,7 +487,9 @@ export function Course({
                               {r?.done ? <Check /> : <Icon />}
                             </div>
                             <div className="flex-1">
-                              <strong>{l[locale].title}</strong>
+                              <strong>
+                                <SkillTitle lesson={l} locale={locale} />
+                              </strong>
                               <small className="flex items-center gap-1">
                                 <Clock3 size={14} />
                                 {num(l.level + 3)} {fa ? "دقیقه" : "min"} ·{" "}
