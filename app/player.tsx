@@ -1,3 +1,5 @@
+import { SkillTitle } from "./skill-title";
+import { references } from "../content/references";
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -66,7 +68,7 @@ export function Player({
       if (options?.length)
         options[document.activeElement === options[0] ? 1 : 0].focus();
     } else if (step < 4) move(step + 1);
-    else area.current?.querySelector<HTMLAnchorElement>("a")?.click();
+    else area.current?.querySelector<HTMLAnchorElement>(".footstep a")?.click();
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -101,7 +103,9 @@ export function Player({
           {fa ? "از اول" : "Restart"}
         </button>
       </div>
-      <h1>{story.title}</h1>
+      <h1>
+        <SkillTitle lesson={lesson} locale={locale} />
+      </h1>
       <div className="flex justify-between items-center meta">
         <span>
           {t.groups[lesson.group]} · {num(lesson.level + 3)}{" "}
@@ -214,6 +218,20 @@ export function Player({
                     <b>{story.branches[1 - a].move}</b> —{" "}
                     {story.branches[1 - a].result}
                   </p>
+                  <h3>{fa ? "برای مطالعهٔ بیشتر" : "Further reading"}</h3>
+                  {references
+                    .filter((r) => r.skills.includes(lesson.id))
+                    .map((r) => (
+                      <a
+                        key={r.id}
+                        href={home + "/sources#" + r.id}
+                        className="block underline underline-offset-4 my-2"
+                      >
+                        <bdi lang="en" dir="ltr">
+                          {r.name}
+                        </bdi>
+                      </a>
+                    ))}
                 </>
               ) : (
                 <>
