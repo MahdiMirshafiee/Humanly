@@ -1,0 +1,6 @@
+.taste-skill
+.env*
+humanly.zip
+docs
+tests
+*.tsbuildinfo
