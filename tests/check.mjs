@@ -12,10 +12,11 @@ function watch(p) {
 }
 try {
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
-  const p = await browser.newPage({
+  const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
   });
+  const p = await context.newPage();
   watch(p);
   assert.equal((await p.goto(host + "/fa/bad-page")).status(), 404);
   for (const locale of ["en", "fa"]) {
@@ -71,6 +72,70 @@ try {
   p.on("dialog", (d) => d.accept());
   await p.locator(".reset").click();
   await p.locator(".reset").waitFor({ state: "detached" });
+
+  const other = await p.context().newPage();
+  watch(other);
+  await other.goto(host + "/en");
+  await other.evaluate(() => localStorage.setItem("humanly.1", "bad-json"));
+  await p.reload();
+  await p.locator(".filters button").last().click();
+  assert.equal(await p.locator(".row").count(), 10);
+  await p.locator(".filters button").nth(2).click();
+  assert.equal(await p.locator(".row").count(), 12);
+  await p.locator("input").fill("never matches");
+  await p.locator(".empty button").click();
+  assert.equal(await p.locator(".row").count(), lessons.length);
+  await p.locator("nav a").last().click();
+  await p.locator(".sources").waitFor();
+  assert.equal(await p.locator('.sources a[href^="https"]').count(), 3);
+  await p.locator(".lang").click();
+  await p.locator(".sources").waitFor();
+  assert.equal(new URL(p.url()).pathname, "/fa/sources");
+  await p.locator(".sources a").last().click();
+  await p.locator(".row").first().click();
+  await p.locator(".option").first().click();
+  await other.locator(".reset").waitFor();
+  await p.locator("main > div:first-child button").click();
+  await p.locator(".option").first().waitFor();
+  assert.equal(await p.locator("progress").getAttribute("value"), "1");
+  await p.locator(".option").first().click();
+  await p.keyboard.press("ArrowLeft");
+  await p.locator(".option").first().click();
+  await p.locator(".footstep .action").click();
+  await p.locator(".footstep a").click();
+  await p.locator(".option").first().waitFor();
+  assert.equal(new URL(p.url()).pathname, "/fa/" + lessons[1].id);
+  await other.evaluate(
+    (ids) =>
+      localStorage.setItem(
+        "humanly.1",
+        JSON.stringify(
+          Object.fromEntries(
+            ids.map((id) => [id, { step: 4, a: 0, b: 1, done: true }]),
+          ),
+        ),
+      ),
+    lessons.map((l) => l.id),
+  );
+  await p.goto(host + "/en");
+  await p.locator('.actions a[href="#map"]').waitFor();
+  await p.locator(".actions a").click();
+  assert.equal(new URL(p.url()).hash, "#map");
+  await other.locator(".tools button").click();
+  await p.locator('html[data-theme="light"]').waitFor();
+  await other.close();
+  await p.evaluate(() => (localStorage.theme = "dark"));
+  for (const locale of locales) {
+    assert.equal(
+      (await p.goto(host + "/" + locale + "/bad-page")).status(),
+      404,
+    );
+    assert.equal(await p.locator("html").getAttribute("lang"), locale);
+    assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
+    await p.locator(".missing a:visible").click();
+    await p.locator(".row").first().waitFor();
+    assert.equal(new URL(p.url()).pathname, "/" + locale);
+  }
   await p.close();
   console.log(
     "Search, filter, resume, replay, theme, locale, keyboard, swipe and reset passed",
